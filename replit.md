@@ -32,28 +32,41 @@ The portal is a dark-themed React SPA built with Vite/Tailwind, served at the ro
 
 ### Architecture Decision: Static-via-Express
 
-The portal (in `artifacts/developer-portal/`) is built as a static Vite SPA and served by the Express api-server (port 8080). This was necessary because the Replit artifact workflow system could not detect ports from artifact-managed workflows with path-based artifact IDs (as opposed to UUID-based IDs). The api-server has a proper UUID artifact ID and reliable port detection.
+The portal (in `artifacts/developer-portal/`) is built as a static Vite SPA and served by the Express api-server (port 8080).
 
-**How it works:**
-- `artifacts/developer-portal/` — React + Vite SPA source code (12 pages, electric-teal dark theme)
-- `artifacts/api-server/` — Express server that serves both the API at `/api/*` AND the portal static files at `/`
-- To update portal content: edit files in `artifacts/developer-portal/src/`, run `PORT=3000 BASE_PATH="/" pnpm --filter @workspace/developer-portal run build`, restart the api-server workflow
-- The portal dist is at `artifacts/developer-portal/dist/public/`
+**Artifact ownership:**
+- `artifacts/developer-portal/` artifact claims path `/` (localPort 3000 for its own preview server)
+- `artifacts/api-server/` artifact claims path `/api` only (localPort 8080)
+- In practice, port 8080 serves BOTH: the API at `/api/*` and the portal static files at all other paths
 
-### Portal Pages
+**API routing:**
+- `app.use("/api", router)` handles all registered API routes
+- `app.use("/api", ...)` returns JSON 404 for unknown API paths
+- `express.static(portalDistPath)` serves portal assets
+- SPA fallback `app.get(/(.*)/...)` returns `index.html` for non-API paths
+
+**How to update portal content:**
+1. Edit files in `artifacts/developer-portal/src/`
+2. Run `PORT=3000 BASE_PATH="/" pnpm --filter @workspace/developer-portal run build`
+3. Restart the api-server workflow
+
+The portal dist is at `artifacts/developer-portal/dist/public/`
+
+### Portal Pages (13 pages)
 
 1. **Home** (`/`) — Hero, ecosystem overview cards
 2. **Getting Started** (`/getting-started`) — IDKit/MiniKit tabs with code examples
-3. **Core Concepts** (`/core-concepts`) — ZK-proofs, anchors, signals
-4. **Auth & Identity** (`/auth`) — Session model, credential storage
+3. **Core Concepts** (`/concepts`) — ZK-proofs, anchors, signals
+4. **Auth & Identity** (`/auth-identity`) — Session model, credential storage
 5. **Verification Lifecycle** (`/verification`) — End-to-end ZK-proof flow
 6. **Wallet & Transactions** (`/wallet`) — WLD token, payment primitives
 7. **Mini-apps & Grants** (`/mini-apps`) — World App mini-app platform
-8. **API Reference** (`/api-reference`) — REST endpoint documentation
-9. **SDKs & Examples** (`/sdks`) — IDKit, MiniKit, WalletKit SDKs
-10. **Changelog & Roadmap** (`/changelog`) — Version history and planned features
-11. **Architecture Decisions** (`/architecture`) — ADR records
-12. **Contact & Support** (`/contact`) — Support channels
+8. **Partner Integrations** (`/partner-integrations`) — Web2/DeFi/KYC partner integrations
+9. **API Reference** (`/api-reference`) — REST endpoint documentation
+10. **SDKs & Examples** (`/sdks`) — IDKit, MiniKit, WalletKit SDKs
+11. **Changelog & Roadmap** (`/changelog`) — Version history and planned features
+12. **Architecture Decisions** (`/architecture`) — ADR records
+13. **Contact & Support** (`/support`) — Support channels
 
 ### Theme
 
@@ -61,9 +74,5 @@ The portal (in `artifacts/developer-portal/`) is built as a static Vite SPA and 
 - Primary/accent: `180 100% 35%` (electric teal)
 - Font: Inter (Google Fonts)
 - Icons: lucide-react + react-icons/si
-- Routing: wouter
+- Routing: React Router (react-router-dom v7)
 - Animations: framer-motion
-
-### Accidental Artifact
-
-`artifacts/worldid-portal/` was created during debugging and contains only the default scaffold. It is not functional or used.
