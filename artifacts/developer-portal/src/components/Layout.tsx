@@ -1,5 +1,5 @@
 import { ReactNode, useEffect } from "react";
-import { Link, useLocation } from "wouter";
+import { useLocation } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
 import { motion, AnimatePresence } from "framer-motion";
@@ -10,7 +10,7 @@ interface LayoutProps {
 }
 
 export function Layout({ children, title }: LayoutProps) {
-  const [location] = useLocation();
+  const location = useLocation();
 
   useEffect(() => {
     document.title = `${title} | WorldID Dev`;
@@ -25,7 +25,7 @@ export function Layout({ children, title }: LayoutProps) {
           <div className="max-w-4xl mx-auto px-8 py-12 pb-24 w-full">
             <AnimatePresence mode="wait">
               <motion.div
-                key={location}
+                key={location.pathname}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}

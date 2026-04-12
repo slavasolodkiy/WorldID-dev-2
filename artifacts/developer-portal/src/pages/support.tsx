@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 import { ChevronRight, Code2, Handshake, Cpu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +11,7 @@ export default function Support() {
       <div className="space-y-12">
         <div className="space-y-4">
           <div className="flex items-center text-sm text-muted-foreground space-x-2">
-            <Link href="/"><a className="hover:text-foreground transition-colors">Home</a></Link>
+            <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
             <ChevronRight className="w-4 h-4" />
             <span className="text-foreground">Support</span>
           </div>

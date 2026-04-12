@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -11,6 +11,7 @@ import AuthIdentity from "@/pages/auth-identity";
 import Verification from "@/pages/verification";
 import Wallet from "@/pages/wallet";
 import MiniApps from "@/pages/mini-apps";
+import PartnerIntegrations from "@/pages/partner-integrations";
 import APIReference from "@/pages/api-reference";
 import SDKs from "@/pages/sdks";
 import Changelog from "@/pages/changelog";
@@ -21,21 +22,22 @@ const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/getting-started" component={GettingStarted} />
-      <Route path="/concepts" component={Concepts} />
-      <Route path="/auth-identity" component={AuthIdentity} />
-      <Route path="/verification" component={Verification} />
-      <Route path="/wallet" component={Wallet} />
-      <Route path="/mini-apps" component={MiniApps} />
-      <Route path="/api-reference" component={APIReference} />
-      <Route path="/sdks" component={SDKs} />
-      <Route path="/changelog" component={Changelog} />
-      <Route path="/architecture" component={Architecture} />
-      <Route path="/support" component={Support} />
-      <Route component={NotFound} />
-    </Switch>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/getting-started" element={<GettingStarted />} />
+      <Route path="/concepts" element={<Concepts />} />
+      <Route path="/auth-identity" element={<AuthIdentity />} />
+      <Route path="/verification" element={<Verification />} />
+      <Route path="/wallet" element={<Wallet />} />
+      <Route path="/mini-apps" element={<MiniApps />} />
+      <Route path="/partner-integrations" element={<PartnerIntegrations />} />
+      <Route path="/api-reference" element={<APIReference />} />
+      <Route path="/sdks" element={<SDKs />} />
+      <Route path="/changelog" element={<Changelog />} />
+      <Route path="/architecture" element={<Architecture />} />
+      <Route path="/support" element={<Support />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
 
@@ -43,10 +45,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
-        </WouterRouter>
-        <Toaster />
+          <Toaster />
+        </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
   );

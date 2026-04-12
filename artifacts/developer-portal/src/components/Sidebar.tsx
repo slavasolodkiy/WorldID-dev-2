@@ -1,5 +1,5 @@
-import { Link, useLocation } from "wouter";
-import { Terminal, Book, Box, Shield, Zap, Wallet, Grid, Code, Wrench, ListTree, Layers, MessageSquare, Map } from "lucide-react";
+import { NavLink, useLocation } from "react-router-dom";
+import { Terminal, Book, Box, Shield, Zap, Wallet, Grid, Code, Wrench, ListTree, Layers, MessageSquare, Plug } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -19,6 +19,7 @@ const navigation = [
       { href: "/verification", label: "Verification Lifecycle", icon: Box },
       { href: "/wallet", label: "Wallet & Transactions", icon: Wallet },
       { href: "/mini-apps", label: "Mini-apps & Grants", icon: Grid },
+      { href: "/partner-integrations", label: "Partner Integrations", icon: Plug },
     ],
   },
   {
@@ -39,17 +40,17 @@ const navigation = [
 ];
 
 export function Sidebar() {
-  const [location] = useLocation();
+  const location = useLocation();
 
   return (
     <aside className="w-64 border-r border-sidebar-border bg-sidebar flex flex-col shrink-0">
       <div className="h-16 flex items-center px-6 border-b border-sidebar-border shrink-0">
-        <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
+        <NavLink to="/" className="flex items-center gap-2" data-testid="link-logo">
           <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-primary-foreground font-bold tracking-tighter">
             WID
           </div>
           <span className="font-semibold tracking-tight">WorldID Dev</span>
-        </Link>
+        </NavLink>
       </div>
       
       <ScrollArea className="flex-1 py-6 px-4">
@@ -61,10 +62,10 @@ export function Sidebar() {
               </h4>
               <ul className="space-y-1">
                 {group.items.map((item) => {
-                  const isActive = location === item.href;
+                  const isActive = location.pathname === item.href;
                   return (
                     <li key={item.href}>
-                      <Link href={item.href}>
+                      <NavLink to={item.href}>
                         <div
                           data-testid={`nav-link-${item.href.replace("/", "") || "home"}`}
                           className={cn(
@@ -77,7 +78,7 @@ export function Sidebar() {
                           <item.icon className={cn("w-4 h-4", isActive ? "text-primary" : "opacity-70")} />
                           {item.label}
                         </div>
-                      </Link>
+                      </NavLink>
                     </li>
                   );
                 })}

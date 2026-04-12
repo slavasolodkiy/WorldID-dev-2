@@ -1,8 +1,7 @@
 import { Layout } from "@/components/Layout";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Link } from "wouter";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 import { ArrowRight, Terminal, Grid, Shield, Wallet } from "lucide-react";
-import { CodeBlock } from "@/components/CodeBlock";
 
 export default function Home() {
   return (
@@ -16,15 +15,17 @@ export default function Home() {
             The privacy-preserving proof-of-personhood protocol. Integrate WorldID to ensure your users are unique humans, not bots.
           </p>
           <div className="flex flex-wrap gap-4 pt-4">
-            <Link href="/getting-started">
-              <a className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90">
-                Quick Start
-              </a>
+            <Link
+              to="/getting-started"
+              className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90"
+            >
+              Quick Start
             </Link>
-            <Link href="/api-reference">
-              <a className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
-                API Reference
-              </a>
+            <Link
+              to="/api-reference"
+              className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+            >
+              API Reference
             </Link>
           </div>
         </section>
@@ -32,7 +33,7 @@ export default function Home() {
         <section>
           <h2 className="text-2xl font-semibold tracking-tight mb-6">Ecosystem Overview</h2>
           <div className="grid sm:grid-cols-2 gap-4">
-            <Link href="/auth-identity">
+            <Link to="/auth-identity">
               <Card className="hover:border-primary/50 transition-colors cursor-pointer h-full border-border bg-card/50">
                 <CardHeader>
                   <Shield className="w-8 h-8 text-primary mb-2" />
@@ -41,8 +42,8 @@ export default function Home() {
                 </CardHeader>
               </Card>
             </Link>
-            
-            <Link href="/verification">
+
+            <Link to="/verification">
               <Card className="hover:border-primary/50 transition-colors cursor-pointer h-full border-border bg-card/50">
                 <CardHeader>
                   <Terminal className="w-8 h-8 text-primary mb-2" />
@@ -52,7 +53,7 @@ export default function Home() {
               </Card>
             </Link>
 
-            <Link href="/wallet">
+            <Link to="/wallet">
               <Card className="hover:border-primary/50 transition-colors cursor-pointer h-full border-border bg-card/50">
                 <CardHeader>
                   <Wallet className="w-8 h-8 text-primary mb-2" />
@@ -62,7 +63,7 @@ export default function Home() {
               </Card>
             </Link>
 
-            <Link href="/mini-apps">
+            <Link to="/mini-apps">
               <Card className="hover:border-primary/50 transition-colors cursor-pointer h-full border-border bg-card/50">
                 <CardHeader>
                   <Grid className="w-8 h-8 text-primary mb-2" />
@@ -77,10 +78,8 @@ export default function Home() {
         <section className="border rounded-lg bg-card/30 p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold tracking-tight">Recent Updates</h2>
-            <Link href="/changelog">
-              <a className="text-sm text-primary hover:underline flex items-center gap-1">
-                View all <ArrowRight className="w-4 h-4" />
-              </a>
+            <Link to="/changelog" className="text-sm text-primary hover:underline flex items-center gap-1">
+              View all <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
           <div className="space-y-4">

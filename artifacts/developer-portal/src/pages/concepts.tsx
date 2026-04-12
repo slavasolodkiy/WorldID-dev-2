@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 
 export default function Concepts() {
@@ -8,7 +8,7 @@ export default function Concepts() {
       <div className="space-y-8">
         <div className="space-y-4">
           <div className="flex items-center text-sm text-muted-foreground space-x-2">
-            <Link href="/"><a className="hover:text-foreground transition-colors">Home</a></Link>
+            <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
             <ChevronRight className="w-4 h-4" />
             <span className="text-foreground">Core Concepts</span>
           </div>

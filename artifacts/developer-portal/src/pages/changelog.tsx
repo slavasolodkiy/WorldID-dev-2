@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 import { ChevronRight, CheckCircle2, CircleDashed, XCircle, Loader2 } from "lucide-react";
 
 export default function Changelog() {
@@ -8,7 +8,7 @@ export default function Changelog() {
       <div className="space-y-12">
         <div className="space-y-4">
           <div className="flex items-center text-sm text-muted-foreground space-x-2">
-            <Link href="/"><a className="hover:text-foreground transition-colors">Home</a></Link>
+            <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
             <ChevronRight className="w-4 h-4" />
             <span className="text-foreground">Changelog & Roadmap</span>
           </div>
@@ -57,8 +57,8 @@ export default function Changelog() {
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-medium">Cloud Verification API</span>
-                    <p className="text-sm text-muted-foreground"><code>/api/v1/verify/</code> is standard and stable for off-chain apps.</p>
+                    <span className="font-medium">Cloud Verification API (Worldcoin-hosted)</span>
+                    <p className="text-sm text-muted-foreground">The <code>developer.worldcoin.org/api/v1/verify/</code> external endpoint is stable for off-chain apps. Not a local API in this portal.</p>
                   </div>
                 </li>
               </ul>

@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import { Callout } from "@/components/Callout";
 
@@ -9,7 +9,7 @@ export default function MiniApps() {
       <div className="space-y-8">
         <div className="space-y-4">
           <div className="flex items-center text-sm text-muted-foreground space-x-2">
-            <Link href="/"><a className="hover:text-foreground transition-colors">Home</a></Link>
+            <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
             <ChevronRight className="w-4 h-4" />
             <span className="text-foreground">Mini-apps</span>
           </div>
@@ -30,7 +30,7 @@ export default function MiniApps() {
             <section className="space-y-4">
               <h2 className="text-2xl font-semibold tracking-tight">What are Mini-apps?</h2>
               <p className="text-muted-foreground">
-                Mini-apps are lightweight web applications running in a secure, custom WebView within the World App. They leverage <Link href="/sdks"><a className="text-primary hover:underline">MiniKit</a></Link> to communicate with the host app.
+                Mini-apps are lightweight web applications running in a secure, custom WebView within the World App. They leverage <Link to="/sdks" className="text-primary hover:underline">MiniKit</Link> to communicate with the host app.
               </p>
               <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground">
                 <li>Native-like performance and UX</li>
@@ -57,10 +57,8 @@ export default function MiniApps() {
               <p className="text-muted-foreground text-sm">
                 We provide funding and technical support for teams building exceptional proof-of-personhood experiences.
               </p>
-              <Link href="/support">
-                <a className="inline-flex items-center text-primary text-sm font-medium hover:underline">
-                  Inquire about grants <ArrowRight className="w-4 h-4 ml-1" />
-                </a>
+              <Link to="/support" className="inline-flex items-center text-primary text-sm font-medium hover:underline">
+                Inquire about grants <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
             </section>
 
@@ -69,10 +67,8 @@ export default function MiniApps() {
               <p className="text-muted-foreground text-sm">
                 Interested in becoming an Orb provider or building custom hardware integrations?
               </p>
-              <Link href="/support">
-                <a className="inline-flex items-center text-primary text-sm font-medium hover:underline">
-                  Provider inquiry <ArrowRight className="w-4 h-4 ml-1" />
-                </a>
+              <Link to="/support" className="inline-flex items-center text-primary text-sm font-medium hover:underline">
+                Provider inquiry <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
             </section>
           </div>
